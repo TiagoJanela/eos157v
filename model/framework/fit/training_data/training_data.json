@@ -5,18 +5,19 @@
   "subtask": "Property calculation or prediction",
   "ml_task": "regression",
   "status": "extracted",
-  "caveat": "The model averages 3 fine-tuned GROVER folds, each trained on its own ~80% split of this table; the splits were not recorded.",
+  "caveat": "The model averages three networks, each trained on 513 of the 642 molecules of the source table. The file has the 577 that trained at least one; 65 trained none.",
   "licence_note": "Licence values are copied from the October record and are under review.",
   "label_origin": "measured",
   "negatives": "none",
-  "training_subset": "superset",
+  "training_subset": "train_split",
+  "n_trained": 577,
   "data_match": "exact",
   "endpoints": [
     {
       "name": "freesolv",
       "status": "extracted",
       "file": "data/freesolv.csv",
-      "n_rows": 642,
+      "n_rows": 577,
       "label_type": "continuous",
       "label_rule": "experimental hydration free energy in water, kcal/mol",
       "n_excluded": 0,
@@ -27,8 +28,9 @@
       "data_license": "CC-BY-4.0",
       "data_license_source": "https://github.com/MobleyLab/FreeSolv/blob/6c7d19b4b565537365ffd22006aa2cd4643200c6/LICENSE",
       "data_license_basis": "repo-license",
-      "evidence": "predict.py averages fold_0/1/2 (ensemble_size 3); GROVER's recipe uses --num_folds 3 with 80/10/10 splits; same case as eos481p and eos5smc",
-      "note": "hydration free energy; MoleculeNet via the GROVER finetuning mirror, which is not this model's own repo - the benchmark is identical, the provenance is the mirror"
+      "evidence": "The training rows were rebuilt with the GROVER recipe (scaffold split 80/10/10, seeds 0, 1 and 2): https://github.com/tencent-ailab/grover/blob/afcf06bc30f3af93b8e4a74be7069d88c675b3f4/README.md. The mean and standard deviation of the training labels, saved in each checkpoint, equal those of the rebuilt splits.",
+      "note": "hydration free energy; MoleculeNet via the table in the GROVER repository",
+      "confidence": "high"
     }
   ],
   "libraries": [
